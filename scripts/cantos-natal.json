@@ -5,8 +5,8 @@
   {"number":4,"file":"04-quando-nasceste.pdf","title":"Quando nasceste","aliases":["E trouxeram-lhe presentes"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Dó","suggestedParts":["ofertorio"]},
   {"number":5,"file":"05-nesta-mesa.pdf","title":"Nesta mesa","aliases":["Nesta mesa meu Deus é migalha","De ti sairá o Guia que alimentará o meu povo"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Fá","suggestedParts":["comunhao"]},
   {"number":6,"file":"06-deus-nos-espera-em-belem.pdf","title":"Deus nos espera em Belém","aliases":["Deus nos espera"],"artist":"Fr. Fabreti, J. Thomaz Filho","artistKeys":["fabreti","fabretti","thomaz"],"key":"Dó","suggestedParts":["comunhao"]},
-  {"number":7,"file":"07-vinde-adoremos.pdf","title":"Vinde adoremos (Cristãos, vinde todos)","aliases":["Cristãos, vinde todos","Adeste Fideles","Vinde adoremos"],"artist":"D. João IV, Frei Emílio Scheidt","artistKeys":["scheidt","scheid"],"key":"Fá","suggestedParts":[]},
-  {"number":8,"file":"08-noite-feliz.pdf","title":"Noite feliz","aliases":[],"artist":"Franz Gruber","artistKeys":["gruber"],"key":"Lá","suggestedParts":[]},
+  {"number":7,"file":"07-vinde-adoremos.pdf","title":"Vinde adoremos (Cristãos, vinde todos)","aliases":["Cristãos, vinde todos","Adeste Fideles","Vinde adoremos"],"artist":"D. João IV, Frei Emílio Scheidt","artistKeys":["scheidt","scheid"],"key":"Fá","suggestedParts":["ofertorio"]},
+  {"number":8,"file":"08-noite-feliz.pdf","title":"Noite feliz","aliases":[],"artist":"Franz Gruber","artistKeys":["gruber"],"key":"Lá","suggestedParts":["final"]},
   {"number":9,"file":"09-noite-de-amor.pdf","title":"Noite de amor","aliases":["Encontraram Maria e o recém-nascido"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Fá","suggestedParts":["final"]},
   {"number":10,"file":"10-amor-imenso.pdf","title":"Amor imenso","aliases":["Amor imenso cabe num sorriso","Apareceu a bondade do Nosso Salvador"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Sol","suggestedParts":[]}
 ]
