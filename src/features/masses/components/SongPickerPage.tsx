@@ -6,8 +6,17 @@ import { bustCache } from '@/utils/cache-bust.util'
 import { fetchSongs } from '@/features/songs/songs.service'
 import type { Song } from '@/features/songs/types'
 import { ORIGIN_LABEL, BOOK_ORIGINS } from '@/features/songs/songs.schemas'
+import {
+  EMPTY_SONG_FILTERS,
+  filterSongs,
+  listActiveFilters,
+  toggleSongFilter,
+} from '@/features/songs/song-filters.util'
+import type { SongFilters } from '@/features/songs/song-filters.util'
+import { ActiveSongFilters } from '@/features/songs/components/ActiveSongFilters'
 import { FileViewerModal } from '@/features/songs/components/FileViewerModal'
 import { LyricsButton } from '@/features/songs/components/LyricsButton'
+import { SongFilterButton } from '@/features/songs/components/SongFilterButton'
 import type { MassPart } from '@/types/database'
 
 import { addSongToMass, fetchMassSongs } from '../masses.service'
@@ -73,6 +82,7 @@ export default function SongPickerPage() {
   const [currentCount, setCurrentCount] = useState(state?.currentCount ?? 0)
   const [existingIds] = useState<Set<string>>(new Set(state?.existingIds ?? []))
   const [search, setSearch] = useState('')
+  const [filters, setFilters] = useState<SongFilters>(EMPTY_SONG_FILTERS)
   const [isAdding, setIsAdding] = useState(false)
   const [addError, setAddError] = useState<string | null>(null)
   const [viewer, setViewer] = useState<ViewerState | null>(null)
@@ -105,21 +115,32 @@ export default function SongPickerPage() {
 
   const available = useMemo(() => songs.filter((s) => !existingIds.has(s.id)), [songs, existingIds])
 
-  const filtered = useMemo(() => {
+  const searched = useMemo(() => {
     const q = search.toLowerCase()
-    const matches = available.filter(
+    return available.filter(
       (s) =>
         s.title.toLowerCase().includes(q) ||
         (s.artist ?? '').toLowerCase().includes(q) ||
         (s.key ?? '').toLowerCase().includes(q) ||
         (s.book_number ?? '').toLowerCase().includes(q),
     )
+  }, [available, search])
+
+  const filtered = useMemo(() => {
+    const matches = filterSongs(searched, filters)
     // Sugeridas para esta parte aparecem primeiro
     return [
       ...matches.filter((s) => s.suggested_parts?.includes(massPart)),
       ...matches.filter((s) => !s.suggested_parts?.includes(massPart)),
     ]
-  }, [available, search, massPart])
+  }, [searched, filters, massPart])
+
+  const hasActiveFilters = listActiveFilters(filters).length > 0
+  const isNarrowed = search !== '' || hasActiveFilters
+  const suggestedCount = useMemo(
+    () => available.filter((s) => s.suggested_parts?.includes(massPart)).length,
+    [available, massPart],
+  )
 
   const hiddenCount = songs.length - available.length
 
@@ -167,23 +188,40 @@ export default function SongPickerPage() {
 
       {/* Busca */}
       <div className="mb-4">
-        <div className="relative">
-          <span
-            aria-hidden="true"
-            className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline"
-          >
-            search
-          </span>
-          <input
-            autoFocus
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por título, artista, tom ou nº…"
-            aria-label="Buscar música"
-            className="w-full rounded-2xl border border-outline-variant bg-surface-container-lowest py-3 pl-12 pr-4 text-sm text-on-surface outline-none placeholder:text-outline transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-          />
+        <div className="flex gap-2">
+          <div className="relative flex-1">
+            <span
+              aria-hidden="true"
+              className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline"
+            >
+              search
+            </span>
+            <input
+              autoFocus
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Buscar por título, artista, tom ou nº…"
+              aria-label="Buscar música"
+              className="w-full rounded-2xl border border-outline-variant bg-surface-container-lowest py-3 pl-12 pr-4 text-sm text-on-surface outline-none placeholder:text-outline transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            />
+          </div>
+          <SongFilterButton songs={searched} filters={filters} onChange={setFilters} />
         </div>
+        {/* Atalho para o caso mais comum: só o que já foi indicado para esta parte */}
+        {suggestedCount > 0 && !filters.parts.includes(massPart) && (
+          <button
+            type="button"
+            onClick={() => setFilters(toggleSongFilter(filters, 'parts', massPart))}
+            className="mt-3 flex min-h-9 items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 text-xs font-bold text-on-surface-variant transition hover:border-primary/40 hover:text-primary"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-base">
+              star
+            </span>
+            Só sugeridas para {partLabel} ({suggestedCount})
+          </button>
+        )}
+        <ActiveSongFilters filters={filters} onChange={setFilters} />
       </div>
 
       {hiddenCount > 0 && (
@@ -214,9 +252,18 @@ export default function SongPickerPage() {
               music_off
             </span>
             <p className="text-sm font-semibold text-on-surface">
-              {search ? 'Nenhuma música encontrada.' : 'Nenhuma música no repertório.'}
+              {isNarrowed ? 'Nenhuma música encontrada.' : 'Nenhuma música no repertório.'}
             </p>
-            {!search && (
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={() => setFilters(EMPTY_SONG_FILTERS)}
+                className="mt-3 min-h-10 px-3 text-sm font-semibold text-primary hover:underline"
+              >
+                Limpar filtros
+              </button>
+            )}
+            {!isNarrowed && (
               <Link
                 to="/musicas/nova"
                 className="mt-3 text-sm font-semibold text-primary hover:underline"
