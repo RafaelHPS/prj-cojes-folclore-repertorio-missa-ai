@@ -1,0 +1,12 @@
+[
+  {"number":1,"file":"01-quero-o-ceu.pdf","title":"Quero o céu","aliases":["Quero o céu hoje inteiro se abrindo","Anuncio-vos uma grande alegria"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Sol","suggestedParts":["entrada"]},
+  {"number":2,"file":"02-gloria-a-deus-vinde-cristaos.pdf","title":"Glória a Deus (Vinde, cristãos)","aliases":["Vinde, cristãos, vinde à porfia","Vinde, cristãos"],"artist":"Tradicional francês","artistKeys":["frances"],"key":"Sol","suggestedParts":["hino_de_louvor"]},
+  {"number":3,"file":"03-com-jose.pdf","title":"Com José","aliases":["Com José e com Maria","E o Verbo se fez carne"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Fá","suggestedParts":["aclamacao"]},
+  {"number":4,"file":"04-quando-nasceste.pdf","title":"Quando nasceste","aliases":["E trouxeram-lhe presentes"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Dó","suggestedParts":["ofertorio"]},
+  {"number":5,"file":"05-nesta-mesa.pdf","title":"Nesta mesa","aliases":["Nesta mesa meu Deus é migalha","De ti sairá o Guia que alimentará o meu povo"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Fá","suggestedParts":["comunhao"]},
+  {"number":6,"file":"06-deus-nos-espera-em-belem.pdf","title":"Deus nos espera em Belém","aliases":["Deus nos espera"],"artist":"Fr. Fabreti, J. Thomaz Filho","artistKeys":["fabreti","fabretti","thomaz"],"key":"Dó","suggestedParts":["comunhao"]},
+  {"number":7,"file":"07-vinde-adoremos.pdf","title":"Vinde adoremos (Cristãos, vinde todos)","aliases":["Cristãos, vinde todos","Adeste Fideles","Vinde adoremos"],"artist":"D. João IV, Frei Emílio Scheidt","artistKeys":["scheidt","scheid"],"key":"Fá","suggestedParts":[]},
+  {"number":8,"file":"08-noite-feliz.pdf","title":"Noite feliz","aliases":[],"artist":"Franz Gruber","artistKeys":["gruber"],"key":"Lá","suggestedParts":[]},
+  {"number":9,"file":"09-noite-de-amor.pdf","title":"Noite de amor","aliases":["Encontraram Maria e o recém-nascido"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Fá","suggestedParts":["final"]},
+  {"number":10,"file":"10-amor-imenso.pdf","title":"Amor imenso","aliases":["Amor imenso cabe num sorriso","Apareceu a bondade do Nosso Salvador"],"artist":"Ir. Miria T. Kolling, Pe. Lúcio Floro","artistKeys":["kolling","floro"],"key":"Sol","suggestedParts":[]}
+]
