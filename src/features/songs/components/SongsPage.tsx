@@ -7,13 +7,18 @@ import { bustCache } from '@/utils/cache-bust.util'
 import { formatSongCode } from '@/utils/song-code.util'
 
 import { fetchSongs, deleteSong } from '../songs.service'
+import { useSongFiltersStore } from '../song-filters.store'
+import { EMPTY_SONG_FILTERS, filterSongs, listActiveFilters } from '../song-filters.util'
+import type { SongFilters } from '../song-filters.util'
 import type { Song } from '../types'
 import { ORIGIN_LABEL, MASS_PART_LABEL, LITURGICAL_SEASON_LABEL } from '../songs.schemas'
 
+import { ActiveSongFilters } from './ActiveSongFilters'
 import { DeleteConfirmModal } from './DeleteConfirmModal'
 import { FileBadges } from './FileBadges'
 import { FileViewerModal } from './FileViewerModal'
 import { LyricsButton } from './LyricsButton'
+import { SongFilterButton } from './SongFilterButton'
 
 const PER_PAGE = 24
 
@@ -69,6 +74,8 @@ export default function SongsPage() {
   const [songs, setSongs] = useState<Song[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [search, setSearch] = useState('')
+  const filters = useSongFiltersStore((state) => state.filters)
+  const setFilters = useSongFiltersStore((state) => state.setFilters)
   const [view, setView] = useState<ViewMode>('grid')
   const [toDelete, setToDelete] = useState<Song | null>(null)
   const [viewer, setViewer] = useState<ViewerState | null>(null)
@@ -92,7 +99,7 @@ export default function SongsPage() {
     void load()
   }, [team?.id])
 
-  const filteredSongs = useMemo(() => {
+  const searchedSongs = useMemo(() => {
     const q = search.toLowerCase()
     return songs.filter(
       (s) =>
@@ -108,6 +115,15 @@ export default function SongsPage() {
         ),
     )
   }, [songs, search])
+
+  const filteredSongs = useMemo(() => filterSongs(searchedSongs, filters), [searchedSongs, filters])
+  const hasActiveFilters = listActiveFilters(filters).length > 0
+  const isNarrowed = search !== '' || hasActiveFilters
+
+  function handleFiltersChange(nextFilters: SongFilters) {
+    setFilters(nextFilters)
+    setPage(1)
+  }
 
   function handleSort(key: SortKey) {
     if (sortKey === key) setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))
@@ -159,7 +175,7 @@ export default function SongsPage() {
           </nav>
           <h1 className="font-headline text-2xl text-on-surface lg:text-3xl">Músicas</h1>
           <p className="mt-2 text-outline">
-            {search
+            {isNarrowed
               ? `${filteredSongs.length} encontrada${filteredSongs.length !== 1 ? 's' : ''} de ${songs.length} no repertório`
               : `${songs.length} música${songs.length !== 1 ? 's' : ''} no repertório`}
           </p>
@@ -180,23 +196,30 @@ export default function SongsPage() {
       {/* Filter bar */}
       <section className="mb-8 rounded-3xl bg-surface-container-low p-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative flex-1 lg:max-w-sm">
-            <span
-              aria-hidden="true"
-              className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline"
-            >
-              search
-            </span>
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value)
-                setPage(1)
-              }}
-              placeholder="Buscar título, artista, tom…"
-              aria-label="Buscar músicas"
-              className="w-full rounded-2xl border-none bg-surface-container-lowest py-3 pl-12 pr-4 text-sm text-on-surface outline-none placeholder:text-outline focus:ring-2 focus:ring-primary/20"
+          <div className="flex flex-1 gap-2 lg:max-w-lg">
+            <div className="relative flex-1">
+              <span
+                aria-hidden="true"
+                className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline"
+              >
+                search
+              </span>
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value)
+                  setPage(1)
+                }}
+                placeholder="Buscar título, artista, tom…"
+                aria-label="Buscar músicas"
+                className="w-full rounded-2xl border-none bg-surface-container-lowest py-3 pl-12 pr-4 text-sm text-on-surface outline-none placeholder:text-outline focus:ring-2 focus:ring-primary/20"
+              />
+            </div>
+            <SongFilterButton
+              songs={searchedSongs}
+              filters={filters}
+              onChange={handleFiltersChange}
             />
           </div>
 
@@ -265,6 +288,7 @@ export default function SongsPage() {
             </button>
           </div>
         </div>
+        <ActiveSongFilters filters={filters} onChange={handleFiltersChange} />
       </section>
 
       {/* Content */}
@@ -283,11 +307,22 @@ export default function SongsPage() {
             music_off
           </span>
           <p className="font-headline text-lg font-bold text-on-surface">
-            {search ? 'Nenhuma música encontrada' : 'Repertório vazio'}
+            {isNarrowed ? 'Nenhuma música encontrada' : 'Repertório vazio'}
           </p>
           <p className="mt-1 text-sm text-outline">
-            {search ? 'Tente outro termo de busca.' : 'Clique em "Nova música" para começar.'}
+            {isNarrowed
+              ? 'Tente outro termo de busca ou remova algum filtro.'
+              : 'Clique em "Nova música" para começar.'}
           </p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={() => handleFiltersChange(EMPTY_SONG_FILTERS)}
+              className="mt-3 min-h-10 px-3 text-sm font-semibold text-primary hover:underline"
+            >
+              Limpar filtros
+            </button>
+          )}
         </div>
       ) : (
         <>
